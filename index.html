@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surf Game - Évitez les obstacles</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.svg" alt="Logo" style="width: 60px; height: 60px; margin-bottom: 15px;">
+            <h1><i class="fas fa-water"></i> Surf Game</h1>
+            <p class="subtitle">Évitez les obstacles!</p>
+        </header>
+
+        <main>
+            <div class="stats-bar">
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span>Score: <span id="score">0</span></span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-fire"></i>
+                    <span>Meilleur: <span id="highScore">0</span></span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Vitesse: <span id="speed">Normal</span></span>
+                </div>
+            </div>
+
+            <div class="game-board" id="gameBoard">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="speedSelect">Vitesse</label>
+                    <select id="speedSelect" class="setting-select">
+                        <option value="slow">Lent</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="fast">Rapide</option>
+                        <option value="extreme">Extrême</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="difficultySelect">Difficulté</label>
+                    <select id="difficultySelect" class="setting-select">
+                        <option value="easy">Facile</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="hard">Difficile</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="neuromorphic-btn" onclick="startGame()">
+                    <i class="fas fa-play"></i>
+                    <span>Nouvelle Partie</span>
+                </button>
+                <button class="neuromorphic-btn" onclick="pauseGame()">
+                    <i class="fas fa-pause"></i>
+                    <span>Pause</span>
+                </button>
+                <button class="neuromorphic-btn" onclick="applySettings()">
+                    <i class="fas fa-cog"></i>
+                    <span>Appliquer</span>
+                </button>
+            </div>
+
+            <div class="instructions">
+                <p><i class="fas fa-info-circle"></i> Flèches Gauche/Droite ou souris pour déplacer le surfeur</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
